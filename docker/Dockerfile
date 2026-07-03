@@ -12,5 +12,6 @@ COPY . .
 
 RUN composer install --no-interaction --prefer-dist --no-progress --no-dev
 
-EXPOSE 8000
-CMD ["sh", "-c", "composer install --no-interaction --prefer-dist --no-progress && php artisan serve --host=0.0.0.0 --port=80"]
+EXPOSE 80
+
+CMD ["sh", "-c", "set -e; composer install --no-interaction --prefer-dist --no-progress; if [ ! -f .env ]; then cp .env.docker .env; fi; if ! grep -q '^APP_KEY=base64' .env; then php artisan key:generate --force; fi; until php artisan migrate --force; do echo 'migrate failed, retrying in 3s...'; sleep 3; done; exec php -S 0.0.0.0:80 -t public public/index.php"]

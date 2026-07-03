@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('companies', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
-            $table->string('edrpou', 256)->unique();
+            $table->string('name', 256);
+            $table->string('edrpou', 10)->unique();
             $table->text('address');
             $table->timestamps();
         });

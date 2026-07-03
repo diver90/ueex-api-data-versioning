@@ -1,5 +1,9 @@
 <?php
 
-use App\Http\Controllers\CompanyController;
+use App\Http\Controllers\GetCompanyVersionsController;
+use App\Http\Controllers\UpsertCompanyController;
+use Illuminate\Support\Facades\Route;
 
-Route::post('company', CompanyController::class);
+Route::post('company', UpsertCompanyController::class);
+Route::get('company/{edrpou}/versions', GetCompanyVersionsController::class)
+    ->where('edrpou', '.{1,10}');;

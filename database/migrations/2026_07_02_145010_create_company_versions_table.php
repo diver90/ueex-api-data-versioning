@@ -13,8 +13,15 @@ return new class extends Migration
     {
         Schema::create('company_versions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('company_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
-
+            $table->foreignId('company_id')
+                ->constrained()
+                ->cascadeOnUpdate()
+                ->restrictOnDelete();
+            $table->unsignedInteger('version_number');
+            $table->string('name', 256);
+            $table->string('edrpou', 10);
+            $table->text('address');
+            $table->unique(['company_id', 'version_number']);
             $table->timestamps();
         });
     }
