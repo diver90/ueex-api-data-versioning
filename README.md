@@ -20,3 +20,5 @@ docker compose up -d
 Основна задача - створення та оновлення компанії - в UpsertCompanyController.
 
 Другорядна - отримання всіх версій - в GetCompanyVersionsController.
+
+Також статуси `created, updated, duplicated` можна було б задати Enum, щоб завжди мати точне написання.

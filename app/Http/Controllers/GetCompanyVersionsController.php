@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\UpsertCompanyRequest;
 use App\Models\Company;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
@@ -20,7 +19,14 @@ class GetCompanyVersionsController extends Controller
      */
     public function __invoke(string $edrpou): JsonResponse
     {
-        $company = Company::where('edrpou', $edrpou)->firstOrFail();
+        if (! $company = Company::where('edrpou', $edrpou)->first()) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Company not found',
+            ], 404);
+        };
+
+        $company->load('versions');
 
         return response()->json(
             $company->versions()->get([
